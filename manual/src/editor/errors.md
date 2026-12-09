@@ -19,12 +19,12 @@ The editor shows you where each error is:
 - The value is **highlighted** in its line. Point at it to read the reason.
 - The **right margin** shows a warning icon, with the number of errors on that
   line.
-- The **warning button** in the top bar shows the total of the document, and
-  opens the Errors pane.
+- The **Errors button** in the panel rail, at the right edge of the window,
+  shows the total of the document, and opens the Errors pane.
 
 ## The Errors pane
 
-Click the warning button, a highlighted value or a number in the margin. The
+Click the Errors button, a highlighted value or a number in the margin. The
 pane lists each error of the document:
 
 ```text

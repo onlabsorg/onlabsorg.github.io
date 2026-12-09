@@ -53,6 +53,7 @@ When no line is being edited:
 | D                            | Make the line a Data table and edit it  |
 | C                            | Make the line a Chart and edit it       |
 | Shift+F2                     | Show the comments of the selected line  |
+| Shift+F10, the menu key, right click | Open the menu of the line       |
 
 Pasted lines replace the selected ones, as in a spreadsheet.
 

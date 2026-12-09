@@ -61,8 +61,11 @@ report follows.
   `"S355"`.
 - The import must be on a line above the lines that use it.
 
-**Copy link**, in the [navigation pane](files.md#managing-documents-and-folders),
-gives you the short address of a document, relative to the open one.
+**Copy relative path**, in the menu of a document in the
+[navigation pane](files.md#managing-documents-and-folders), gives you the
+short address of a document, relative to the open one. **Copy package path**
+gives its address from the package folder, starting with `~/`, which stays
+right wherever the open document moves in its package.
 
 Copy the import line and change the address and the name to use another
 document.

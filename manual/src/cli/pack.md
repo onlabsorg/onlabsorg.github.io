@@ -45,7 +45,16 @@ stilo pack steel -o beam/references/steel-revA.texlz
 Every file of the folder goes in, documents and other files, in their
 folders. Left out are hidden files and folders (their names start with a
 dot, as `.git` and the `.trash` of deleted files), links, and the files
-that git is told to ignore.
+that git is told to ignore (in `.gitignore` files).
+
+Only the rules that apply to the package itself count. If the package
+folder is in a folder that git ignores as a whole (a `build/` folder, say),
+it is still packed in full, minus what the `.gitignore` files inside the
+package leave out. Outside a git repository, a `.gitignore` in the package
+counts too.
+
+If those rules would leave out `package.texl`, `stilo pack` refuses, since
+the packed file could not be opened.
 
 A folder without `package.texl` is not packed, and `stilo pack` exits with
 status 1:

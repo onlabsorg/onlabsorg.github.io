@@ -21,26 +21,27 @@ On a Mac, use **⌘** where this manual says **Ctrl**, and **⌥** (Option) for
 ## The window
 
 ```text
-┌──────────────────────────────────────────────────────────────────┐
-│ ☰  Stilo          beam-check •      [Errors] [Comments] [⋮]      │  top bar
-├────────────┬────────────────────────────────────────┬────────────┤
-│ /          │ 1 │ Beam check                         │ Commands   │
-│ ▾ library  │ 2 │ Input                              │  File      │
-│     steel  │   │ - Span: 6 m                        │   Save     │
-│ ▾ packages │ 3 │ Design load                    2   │   …        │
-│   ▾ beam   │ 4 │                                    │            │
-│     beam-… │ 5 │                                    │            │
-│            │                                        │            │
-│ navigation │ the sheet                              │ right pane │
-└────────────┴────────────────────────────────────────┴────────────┘
+┌────────────────────────────────────────────────────────────────────┐
+│ ☰  Stilo          beam-check •                                     │  top bar
+├────────────┬────────────────────────────────────────┬──────────┬───┤
+│ /          │ 1 │ Beam check                         │ Commands │ ≡ │
+│ ▸ library  │ 2 │ Input                              │ ▸ File   │ ! │
+│ ▾ packages │   │ - Span: 6 m                        │ ▸ View   │ “ │
+│   ▾ beam   │ 3 │ Design load                    2   │ ▸ …      │{x}│
+│     beam-… │ 4 │                                    │          │   │
+│            │ 5 │                                    │          │   │
+│ navigation │ the sheet                              │right pane│   │
+└────────────┴────────────────────────────────────────┴──────────┴───┘
+                                                        panel rail ↑
 ```
 
 | Part            | What it shows                                              |
 |-----------------|------------------------------------------------------------|
-| Top bar         | The name of the open document, with a dot (•) while it has unsaved changes, and a message after saving. The buttons on the right open the errors, with their number, the comments and the commands (⋮). |
-| Navigation pane | The documents and other files of the folder. Click a document to open it. Double-click a folder to show only that folder; the arrow at the top goes back up. Ctrl+B shows or hides the pane. |
+| Top bar         | The name of the open document, with a dot (•) while it has unsaved changes, and a message after saving. |
+| Navigation pane | The documents and other files of the folder. Click a document to open it. Folders start folded: click one to unfold it. Double-click a folder to show only that folder; the arrow at the top goes back up. Ctrl+B shows or hides the pane. |
 | The sheet       | The open document, as numbered lines on paper. Each line is a cell. The left margin shows the line number and the cell's type; the right margin shows how many comments and errors a cell has. |
-| Right pane      | The **commands**, with their shortcuts (F1), the **comments** of a line (Alt+C), or the **errors** of the document. |
+| Right pane      | The **commands**, with their shortcuts (F1), the **errors** of the document, the **comments** of a line (Alt+C), or the **variables**: the names of the document and their values. |
+| Panel rail      | A narrow bar at the right edge, always shown, with one button per panel of the right pane, from the top: Commands, Errors (with the number of errors), Comments and Variables (**{x}**). A click opens the panel, a second click closes it. |
 
 ## Your first steps
 
@@ -48,6 +49,7 @@ On a Mac, use **⌘** where this manual says **Ctrl**, and **⌥** (Option) for
    click a line.
 2. Press **Enter** on a line: you see the text it is written with.
 3. Press **Escape** to leave the line without changes.
+4. Right-click a line: a menu shows what you can do with it.
 
 The next pages go further:
 

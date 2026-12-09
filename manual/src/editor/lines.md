@@ -46,6 +46,17 @@ put it back.
   pastes and type changes. While you edit a line, Ctrl+Z undoes your typing
   in it.
 
+## The menu of a line
+
+Right-click a line (or select it and press the menu key, or **Shift+F10**)
+for a menu of what you can do with it: **Edit**, **Change the cell type…**,
+**Cut**, **Copy**, **Paste**, insert a line above or below, **Delete**, and
+show the line's comments. In a read-only document the commands that would
+change it are greyed out, with the reason.
+
+A line that you are editing shows the browser's own menu instead, with its
+spelling suggestions.
+
 ## Hide lines
 
 Lines can be hidden, as rows in Excel: a line with intermediate steps, or one

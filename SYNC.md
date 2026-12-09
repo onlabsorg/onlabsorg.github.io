@@ -7,4 +7,4 @@ after these, updates the manual, and then updates this table.
 | Repository | Commit    | Date       | Note                                     |
 |------------|-----------|------------|------------------------------------------|
 | texl       | `c530b5e` | 2026-11-13 | Texl 0.10.0: whole-tag syntax errors, "recursion too deep", stricter `numb.from`, `math.max`/`min`, `time.from_string` |
-| stilo      | `9e1befb` | 2026-11-19 | Stilo 0.7.0: packages and `references/`, packed packages (`.texlz`) and `stilo pack`, folder imports, port 8010, Download, read-only files, Stilo's own dialogs |
+| stilo      | `e2af4a1` | 2026-12-09 | Stilo 0.8.0–0.12.0: panel rail, menu on a line, Variables pane, Copy relative/package path, folders and command groups start folded, packed package opens its index, colored *Not saved*, dark-theme source colors, `stilo pack` ignore rules |

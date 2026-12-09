@@ -16,6 +16,10 @@ program, saved it), Stilo does not overwrite it: the top bar says *Not
 saved: changed on the server, reload it*. Copy your changes, run **Reload
 document** from the commands pane, and apply them again.
 
+A *Not saved* message is colored, so you do not miss it: as a warning when
+you can fix it in the editor (a read-only document, a line to correct), and
+as an error when the server refused the save or could not be reached.
+
 Before you open another document with unsaved changes, Stilo asks whether to
 save them, in a dialog of its own. Before you close the page with unsaved
 changes, the browser asks.
@@ -30,11 +34,15 @@ Stilo's dialogs say on their buttons what they do, as **Save**, **Discard**,
 - Other files, such as images, PDFs and spreadsheets, are listed too, greyed
   out, with their full name. Click one to open it in a new browser tab; a
   file that the browser cannot show downloads.
-- Click a folder to fold or unfold it. Double-click it to show only that
-  folder; the arrow at the top of the pane goes back up.
+- Folders start folded, at every level. Click a folder to fold or unfold it;
+  a folder folded again remembers what you opened inside it. The folders of
+  the open document, and of an item you just added, moved or uploaded, open
+  so that you see it. Double-click a folder to show only that folder; the
+  arrow at the top of the pane goes back up.
 - A [packed package](packages.md#packed-packages) (`.texlz`) has its own
-  icon and a lock. Click it to unfold it as a folder; its documents open
-  read-only.
+  icon and a lock. Click it to open its main document, `index.texl`;
+  double-click it, or click its arrow, to unfold it and see what is inside.
+  Its documents open read-only.
 - Right-click a document, a folder or the empty area of the tree for a menu of
   commands, or use the `⋯` button of a row or of the pane's header. The header
   also has buttons for New document and New folder.
@@ -66,7 +74,8 @@ A document can then show or link to the file: see
 
 These commands are in the menus of the navigation pane, and in the commands
 pane, where they act on the item you last used in the tree. They work on
-other files as on documents, except Duplicate.
+other files as on documents, except Duplicate. The menu of a line in the
+sheet is in [Lines and cells](lines.md#the-menu-of-a-line).
 
 | Command            | What it does                                          |
 |--------------------|-------------------------------------------------------|
@@ -74,7 +83,8 @@ other files as on documents, except Duplicate.
 | **Move to…**       | Moves a document, file or folder to a folder you choose. |
 | **Duplicate**      | Copies a document next to it, under a name you give, and opens the copy. Documents only. |
 | **Download**       | Saves a document, file or packed package on your computer, through the browser. Folders cannot be downloaded. |
-| **Copy link**      | Copies the link of a document or file, relative to the open document, ready for `texl.import`, a Markdown link or an image. |
+| **Copy relative path** | Copies the address of a document, file, folder or packed package, relative to the open document, ready for `texl.import`, a Markdown link or an image. |
+| **Copy package path** | Copies the address from the [package folder](packages.md#-the-package-folder), as `~/references/steel-revA.texlz`. It stays right wherever the open document moves in its package. Only for items in the package of the open document. |
 | **Delete** (Delete) | Moves a document, a file or a folder with everything in it to the trash. |
 | **Open as root**   | Shows only this folder in the pane, as a double click does. |
 | **Refresh**        | Reads the tree again.                                 |
@@ -115,9 +125,10 @@ it.
 
 ## Commands
 
-**F1**, or the ⋮ button at the right of the top bar, opens the list of all the
-commands, grouped and with their shortcuts. Click a command to run it;
-click a group's name to fold it. The browser may ask before **Paste** runs from
+**F1**, or the Commands button at the top of the panel rail, at the right
+edge of the window, opens the list of all the commands, with their shortcuts.
+The groups start folded: click a group's name to show its commands, and
+again to hide them. Click a command to run it. The browser may ask before **Paste** runs from
 here.
 
 **Show source** (**Alt+U**) shows the document's text, read-only, in place of
@@ -125,7 +136,8 @@ the editor, with your unsaved changes. **Alt+U** again, the close button or any
 editor command goes back to the editor, with its undo history kept.
 
 **Alt+T** switches between the dark and the light theme. The browser
-remembers your choice.
+remembers your choice. In the dark theme, a line being edited colors its
+formulas and Markdown in colors made for a dark background.
 
 ## The file
 

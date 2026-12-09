@@ -54,6 +54,17 @@ every line below that uses `L` follows.
 > it is not an error. If a value is missing from a line, check the name, and
 > check that it is given on a line above.
 
+### The Variables pane
+
+The **{x}** button in the panel rail, at the right edge of the window, opens
+the Variables pane: every name the document gives, in alphabetical order,
+with its value. For the beam above it shows `L` with `6` and `q` with
+`12.5`. It follows every change you make.
+
+A list, a tuple or a group of names (a namespace) shows how many values it
+holds; click it to unfold it and see them. Everything starts folded. A name
+whose value could not be computed shows in red: point at it to read why.
+
 A formula can span several lines. `#` starts a note that runs to the end of
 the line:
 
