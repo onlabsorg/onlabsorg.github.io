@@ -64,7 +64,8 @@ that the reader does not need. A hidden line stays in the document and still
 computes; it is only out of sight.
 
 1. Select the lines to hide.
-2. Open the commands pane (**F1**) and choose **Hide the selected cells**.
+2. In the **Document** menu of the menu bar, choose **Hide the selected
+   cells**.
 
 The line numbers skip the hidden lines, and a double rule shows where they
 are. The arrow keys pass over them.

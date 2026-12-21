@@ -5,7 +5,8 @@ stilo serve [folder] [--host HOST] [--port PORT] [--web WEB]
 ```
 
 Serves a folder of Texl documents, and the web editor that edits them, over
-HTTP.
+HTTP. To open Stilo in a window of its own instead, without a browser, use
+[`stilo edit`](edit.md).
 
 ```sh
 stilo serve ~/reports
@@ -23,7 +24,7 @@ Goodbye!*
 
 | Argument      | Default          | Meaning                                         |
 |---------------|------------------|-------------------------------------------------|
-| `folder`      | the current folder | The folder of the documents. It is the root of the server: everything under it can be read, its `.texl` files can be written, and its files and folders can be created, uploaded, moved and deleted. |
+| `folder`      | the current folder | The folder of the documents, or a [packed package](#edit-a-packed-package) to edit. A folder is the root of the server: everything under it can be read, its documents and text files can be written, and its files and folders can be created, uploaded, moved and deleted. |
 | `--host HOST` | `127.0.0.1`      | The address to listen on. The default accepts connections from your own computer only. |
 | `--port PORT` | `8010`           | The port to listen on. Choose another one if a program already uses it. |
 | `--web WEB`   | the one installed with Stilo | The built web editor. Change it only to serve another build of it. |
@@ -51,10 +52,12 @@ http://127.0.0.1:8010/projects/beam.texl?root=projects
 
 ## What is served
 
-- Every file is listed in the navigation pane. Only `.texl` files are
-  documents, which the editor opens and saves. Other files (images, PDFs,
-  data) can be uploaded, renamed, moved and deleted, and read by an import, a
-  link or an image in a document.
+- Every file is listed in the navigation pane. `.texl` files are
+  documents, which the editor opens and saves; text files (Markdown, CSV,
+  JSON and the like) open in its [text editor](../editor/files.md#text-files)
+  and are saved too. Other files (images, PDFs,
+  spreadsheets) can be uploaded, renamed, moved and deleted, and read by an
+  import, a link or an image in a document.
 - A [packed package](../editor/packages.md#packed-packages) (`.texlz`) is
   shown as a folder that cannot be changed: its documents open read-only,
   and imports reach into it. The file itself can be uploaded, renamed,
@@ -74,8 +77,38 @@ http://127.0.0.1:8010/projects/beam.texl?root=projects
   not served.
 - Symbolic links that lead out of the folder are not followed.
 
+- In a folder kept in git (it is the top of a git repository, with a
+  `.git` folder), the editor also shows the
+  [History and Conflicts panels](../editor/versions.md).
+
 Programmers who want to talk to the server from their own programs find
 its protocol in the [Stilo repository](https://github.com/onlabsorg/stilo).
+
+## Edit a packed package
+
+Given a [packed package](../editor/packages.md#packed-packages), a `.texlz`
+file, `stilo serve` opens it to be edited, as Word opens a `.docx`:
+
+```sh
+stilo serve steel.texlz
+```
+
+```text
+Stilo: editing /home/ada/steel.texlz at http://127.0.0.1:8010/ (press Ctrl+C here to stop)
+```
+
+Every save writes the file again. The references that it lists but does
+not hold are found next to it (in a `references/` folder at or above it),
+in Stilo itself (the Stilo library) or on their release, and stay out of
+the file; `stilo serve` names those it cannot find.
+
+A packed package installed as a reference, in a package's `references/`
+folder, opens read-only: a reference is changed by its author, and
+released again. So does a file that cannot be written. If another program
+changes the file meanwhile, the next save is refused.
+
+An edited packed package is a new file: its
+[fingerprint](pack.md) changes, and it no longer matches its release.
 
 ## Serving to other computers
 

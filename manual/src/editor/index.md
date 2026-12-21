@@ -1,7 +1,8 @@
 # The web editor
 
 The web editor is where you write documents. `stilo serve` starts it on a
-folder; open the address it prints in your browser.
+folder; open the address it prints in your browser. `stilo edit` opens it
+in a window of its own instead (see [stilo edit](../cli/edit.md)).
 
 This part of the manual teaches the editor, one topic per page. It is best
 read with Stilo open beside it, so you can try each step:
@@ -22,26 +23,31 @@ On a Mac, use **⌘** where this manual says **Ctrl**, and **⌥** (Option) for
 
 ```text
 ┌────────────────────────────────────────────────────────────────────┐
-│ ☰  Stilo          beam-check •                                     │  top bar
+│ ¶stilo  File  Navigation pane  View  Document  …                   │  menu bar
 ├────────────┬────────────────────────────────────────┬──────────┬───┤
-│ /          │ 1 │ Beam check                         │ Commands │ ≡ │
-│ ▸ library  │ 2 │ Input                              │ ▸ File   │ ! │
-│ ▾ packages │   │ - Span: 6 m                        │ ▸ View   │ “ │
-│   ▾ beam   │ 3 │ Design load                    2   │ ▸ …      │{x}│
-│     beam-… │ 4 │                                    │          │   │
-│            │ 5 │                                    │          │   │
-│ navigation │ the sheet                              │right pane│   │
-└────────────┴────────────────────────────────────────┴──────────┴───┘
+│ ‹  /       │ beam-check •  basis-of-design  ×       │          │   │  top bar
+├────────────┼───┬────────────────────────────────────┤ Errors   │ ! │
+│ ▸ library  │ 1 │ Beam check                         │          │ “ │
+│ ▾ packages │ 2 │ Input                              │ 2 errors │{x}│
+│   ▾ beam   │   │ - Span: 6 m                        │ …        │   │
+│     beam-… │ 3 │ Design load                    2   │          │   │
+│            │ 4 │                                    │          │   │
+│ navigation │   │ the sheet                          │right pane│   │
+└────────────┴───┴────────────────────────────────────┴──────────┴───┘
                                                         panel rail ↑
 ```
 
 | Part            | What it shows                                              |
 |-----------------|------------------------------------------------------------|
-| Top bar         | The name of the open document, with a dot (•) while it has unsaved changes, and a message after saving. |
-| Navigation pane | The documents and other files of the folder. Click a document to open it. Folders start folded: click one to unfold it. Double-click a folder to show only that folder; the arrow at the top goes back up. Ctrl+B shows or hides the pane. |
+| Menu bar        | All the commands, in menus, each with its keys: see [The menu bar](files.md#the-menu-bar). **F1** opens it. |
+| Navigation pane | The documents and other files of the folder, at the full height of the window. Click a document to open it. Folders start folded: click one to unfold it. Double-click a folder to show only that folder; the arrow at the top goes back up. Its **‹** button, or Ctrl+B, closes it; **☰** opens it again. |
+| Top bar         | A tab for each open document, with a dot (•) while it has unsaved changes: see [Tabs](files.md#tabs). Messages, such as *Saved*, show on its right. |
 | The sheet       | The open document, as numbered lines on paper. Each line is a cell. The left margin shows the line number and the cell's type; the right margin shows how many comments and errors a cell has. |
-| Right pane      | The **commands**, with their shortcuts (F1), the **errors** of the document, the **comments** of a line (Alt+C), or the **variables**: the names of the document and their values. |
-| Panel rail      | A narrow bar at the right edge, always shown, with one button per panel of the right pane, from the top: Commands, Errors (with the number of errors), Comments and Variables (**{x}**). A click opens the panel, a second click closes it. |
+| Right pane      | The **errors** of the document, the **comments** of a line (Alt+C), or the **variables**: the names of the document and their values. In a folder kept in git, also its [**history** and **conflicts**](versions.md). |
+| Panel rail      | A narrow bar at the right edge, always shown, with one button per panel of the right pane: Errors (with the number of errors), Comments, Variables (**{x}**), and History and Conflicts in a folder kept in git. A click opens the panel, a second click closes it. |
+
+On a phone or a tablet, the menu is the **⋮** button at the top right,
+and the sheet keeps most of the width of the screen.
 
 ## Your first steps
 
@@ -64,6 +70,8 @@ The next pages go further:
   link to documents, images and other files.
 - [Packages and references](packages.md): a folder of documents that belong
   together, with the references they use, and packed packages.
-- [Files and folders](files.md): save, create, upload, rename, move,
-  download and delete.
+- [Files and folders](files.md): save, tabs, create, upload, rename, move,
+  download and delete; text files; the menu bar.
+- [Versions](versions.md): commit, sync and history, in a folder kept in
+  git.
 - [Keyboard shortcuts](keys.md): all of them, on one page.

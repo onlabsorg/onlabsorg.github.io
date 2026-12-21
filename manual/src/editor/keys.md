@@ -1,7 +1,7 @@
 # Keyboard shortcuts
 
-On a Mac, use ⌘ instead of Ctrl, and ⌥ (Option) instead of Alt. The commands pane (F1) lists the same shortcuts, and runs a
-command when you click it.
+On a Mac, use ⌘ instead of Ctrl, and ⌥ (Option) instead of Alt. The menu
+bar (F1) shows the same shortcuts next to its commands.
 
 ## Files and view
 
@@ -9,15 +9,26 @@ command when you click it.
 |------------|-------------------------------------------|
 | Ctrl+S     | Save                                      |
 | Alt+N      | New document                              |
+| Alt+W      | Close the document                        |
+| Alt+Page Down / Alt+Page Up | Go to the next or the previous document |
 | Ctrl+B     | Show or hide the navigation pane          |
-| F1         | Show the commands                         |
+| F1         | Open the menu bar                         |
 | Alt+C      | Show the comments                         |
 | Alt+U      | Show the document's text, read-only       |
 | Alt+T      | Switch between the light and dark theme   |
 
 **Reload document**, which reads the document from its file again, **Show
 the cell's errors**, and the commands that [hide lines](lines.md#hide-lines)
-have no shortcut: run them from the commands pane.
+have no shortcut: run them from the menu bar.
+
+## In the menu bar
+
+| Keys                  | Command                                   |
+|-----------------------|-------------------------------------------|
+| ← / →                 | Go to the previous or next menu; open or close a sub-menu |
+| ↑ / ↓                 | Go through the commands of a menu         |
+| Enter                 | Run the command                           |
+| Escape                | Close the menu                            |
 
 ## In the navigation pane
 

@@ -21,12 +21,23 @@ stilo --help
 ```
 
 ```text
-usage: stilo [-h] {init,pack,render,serve,tutor} ...
+usage: stilo [-h]
+             {build,changes,clone,edit,init,login,pack,publish,refs,release,remote,render,serve,tutor}
+             ...
 
 Edit and render a folder of linked Texl documents.
 ```
 
 To update Stilo later, run `uv tool upgrade stilo-cli`.
+
+Two parts of Stilo are optional, as they install more software: the
+window of its own ([`stilo edit`](cli/edit.md)) and PDF files
+([`stilo build --format pdf`](cli/build.md)). To have both, install Stilo
+with them:
+
+```sh
+uv tool install "stilo-cli[app,pdf]"
+```
 
 ## Take the tutorial
 
@@ -74,8 +85,8 @@ Try it:
    library.)
 3. Change the span, `L = 6`, to `L = 7`.
 4. Press Ctrl+Enter (⌘+Enter on a Mac), then Ctrl+S to save the document.
-5. Press the browser's back button to return to the report. Its design data,
-   results and conclusions follow the new span: the IPE 300 is now at 93 %
+5. Click the tab of the report, *beam-check*, over the document. Its design
+   data, results and conclusions follow the new span: the IPE 300 is now at 93 %
    of its deflection limit, and the report no longer recommends the lighter
    IPE 270.
 
@@ -100,6 +111,9 @@ too.
 
 - Take the tutorial: [stilo tutor](cli/tutor.md).
 - Learn the editor: [The web editor](editor/index.md).
-- Serve your own folder: [stilo serve](cli/serve.md).
+- Serve your own folder: [stilo serve](cli/serve.md), or open it in a
+  window of its own: [stilo edit](cli/edit.md).
+- Hand your work out as web pages or PDF files:
+  [stilo build](cli/build.md).
 - Learn to write formulas: [Writing documents with Texl](templates/index.md)
   and [The Swan language](swan/index.md).

@@ -5,8 +5,9 @@ loads from a colleague's calculation, the rates of a price list. When the
 other document changes, yours follows.
 
 The sample documents show how. The beam package,
-`examples/packages/beam`, has a steel reference in its `references/` folder:
-`steel-revA.texlz`, revision A of a package of steel data. Its main document
+`examples/packages/beam`, has a steel [reference](packages.md#references),
+`steel`: revision A of a package of steel data, installed in its
+`references/` folder as `steel@revA.texlz`. Its main document
 gives the steel grade and the IPE sections (shortened here):
 
 ```texl
@@ -22,7 +23,7 @@ The basis of design of the beam, `basis-of-design.texl`, imports it, under
 the name `steel`, and uses its values below:
 
 ```texl
-<% texl.import("~/references/steel-revA.texlz") ~> (lib -> bind "steel" lib.data) %>
+<% texl.import("steel") ~> (lib -> bind "steel" lib.data) %>
 ```
 
 ```texl
@@ -50,11 +51,13 @@ report follows.
 - A short address starts from the folder of the document that imports:
   `basis-of-design.texl` is in the same folder, `../library/steel.texl`
   goes one folder up, then into `library/`.
+- A [reference](packages.md#references) of the package is imported by its
+  name, `steel`, from any folder of the package. The name gives the
+  reference's main document, `index.texl`.
 - In a [package](packages.md), `~` stands for the package folder:
-  `~/references/steel-revA.texlz` reads the same reference from any folder of
-  the package. A reference imported by its name, a folder or a
-  [packed package](packages.md#packed-packages), gives its main document,
-  `index.texl`.
+  `~/library/steel.texl` reads the same document from any folder of the
+  package. A folder or a [packed package](packages.md#packed-packages)
+  imported by its path gives its `index.texl`.
 - The values that the imported document gives names to, as `grade` and
   `IPE`, are the members of `lib.data`. `bind "steel" lib.data` gives them,
   together, the name `steel` in this document: `steel.grade.name` is
@@ -77,9 +80,10 @@ after every change you make. Open the basis of design, change the span,
 save, and open the design report again: the moments and the checks use
 the new value.
 
-A packed reference cannot change: its documents open read-only. A new
-revision of it comes as a new file, as `steel-revB.texlz`; change the import
-to use it.
+A reference cannot change: its documents open read-only. A new revision of
+it comes with a new tag, as `revB`: `stilo refs add kci/steel@revB`
+installs it, and the documents that import `steel` use it, with no change
+to their imports.
 
 An address can also be a full web address, `https://...`, of a document on
 another server that allows it.

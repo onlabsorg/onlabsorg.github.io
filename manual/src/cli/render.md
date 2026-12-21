@@ -63,7 +63,9 @@ If `projects/beam.texl` contains:
 ```
 
 then `stilo render projects/beam.texl` reads `library/steel.texl`, wherever
-you run the command from. Imports into
+you run the command from. Imports of a
+[reference by its name](../editor/packages.md#references), as
+`texl.import "steel"`, and into
 [packed packages](../editor/packages.md#packed-packages) work as in the
 editor.
 

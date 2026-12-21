@@ -7,10 +7,11 @@ whole wherever you copy it: to a colleague, to a server, into git.
 
 ```text
 beam/
-├─ package.texl            makes this folder a package
+├─ stilo.toml                 makes this folder a package; lists its references
+├─ index.texl                 the package's main document
 ├─ references/
-│  ├─ stilo.texlz          the Stilo library
-│  └─ steel-revA.texlz     a colleague's steel data, revision A
+│  ├─ stilo@0.13.0.texlz      the Stilo library
+│  └─ steel@revA.texlz        a colleague's steel data, revision A
 └─ checks/
    └─ beam-check.texl
 ```
@@ -24,27 +25,79 @@ cd beam
 stilo init
 ```
 
-It writes `package.texl`, which marks the folder as a package, and puts the
-Stilo library into `references/`, as `stilo.texlz`. The
-[sample documents](../getting-started.md) already have one:
-`examples/packages/beam`.
+It writes `stilo.toml`, which marks the folder as a package, and
+`index.texl`, its main document, and puts the Stilo library into
+`references/`. The [sample documents](../getting-started.md) already have a
+package: `examples/packages/beam`.
 
-`package.texl` is an ordinary document, with the package's name. You can open
-it in the editor and add notes about the package.
+`stilo.toml` holds the package's settings: its name, and the list of its
+references. It opens in the editor's [text editor](files.md#text-files).
+Notes about the package go in `index.texl`.
+
+## References
+
+The packages that your package uses are its **references**: a library of
+steel sections, a colleague's loads, the Stilo library. `stilo.toml` lists
+them, each under a name:
+
+```toml
+[references]
+stilo = "onlabs/stilo@0.13.0"
+steel = "kci/steel@revA"
+```
+
+A document imports a reference by its name, from any folder of the
+package:
+
+```texl
+<% texl.import "steel" ~> (lib -> bind "steel" lib.data) %>
+```
+
+This is how the basis of design of the sample beam takes its steel data.
+The name alone gives the reference's main document, `index.texl`. A path
+after the name gives another of its documents, as `stilo/index.texl` or
+`steel/sections.texl`.
+
+Each reference is a [packed package](#packed-packages), released by its
+author under a **tag**, as `revA`, that never changes. It is installed in
+`references/` as `<name>@<tag>.texlz`. A new revision comes with a new tag,
+as `revB`: change the tag, and the documents follow, with no change to
+their imports.
+
+[`stilo refs`](../cli/refs.md) manages the list and the folder:
+
+| Command                          | What it does                            |
+|----------------------------------|-----------------------------------------|
+| `stilo refs`                     | Lists the references                    |
+| `stilo refs add kci/steel@revA`  | Adds a reference from a packages forge, or changes its tag, and installs it |
+| `stilo refs add https://…/steel@revA.texlz` | Adds a reference by the web address of its release |
+| `stilo refs remove steel`        | Removes a reference                     |
+| `stilo refs install`             | Installs the listed references that are missing |
+
+| Reference                 | What it gives                                       |
+|---------------------------|-----------------------------------------------------|
+| `stilo`                   | The functions that Stilo's lines use: the [data table](cell-types.md#data-table-cells) and the [chart](cell-types.md#chart-cells). `stilo init` lists and installs it. |
+
+A name is found in the package's own `references/`, then in that of the
+package around it, if any. A file or folder with the same name next to the
+document wins over the reference.
+
+### References copied by hand
+
+You can also copy a package folder or a packed package into `references/`
+yourself, without listing it. Import it then by its path, from the
+package folder, `~`:
+
+```texl
+<% texl.import "~/references/steel/" ~> (lib -> bind "steel" lib.data) %>
+```
 
 ## `~`, the package folder
 
 In an import, `~` stands for the package folder: the nearest folder, at or
-above the document, that has a `package.texl`. So this line imports the Stilo
-library from any document of the package, however deep in its folders:
-
-```texl
-<% texl.import "~/references/stilo.texlz/index.texl" ~> (lib -> bind "stilo" lib.data.stilo) %>
-```
-
-The editor adds this line, hidden, when you write the first
-[data table](cell-types.md#data-table-cells) or
-[chart](cell-types.md#chart-cells) of a document.
+above the document, that has a `stilo.toml`. So
+`~/references/steel/` above reads the same reference from any document of
+the package, however deep in its folders.
 
 A document can move to another folder of the package without a change to its
 imports.
@@ -54,97 +107,89 @@ Outside a package, `~` means something else: the folder that
 for [`stilo render`](../cli/render.md). Make the folder a package, and both
 mean the same folder.
 
-## References
-
-The packages that your package uses are its **references**: a library of
-steel sections, a colleague's loads, the Stilo library. They live in the
-`references/` folder. There is nothing to install: to add a reference, copy
-it into `references/`.
-
-A reference is a package itself, either a folder or a
-[packed package](#packed-packages), one file. Its main document is
-`index.texl`. Import the reference by its name, and you get that document:
-
-```texl
-<% texl.import("~/references/steel-revA.texlz") ~> (lib -> bind "steel" lib.data) %>
-```
-
-This is how the basis of design of the sample beam takes its steel data.
-`index.texl` of the steel package imports its own `sections.texl`, from its
-own folder, and gives the sections and the steel grade to the documents that
-import it. A reference that is a folder works the same way:
-`~/references/steel/` imports `steel/index.texl`. You can also import any
-other document of a reference by its full address, as
-`~/references/stilo.texlz/index.texl` above.
-
-| Reference                 | What it gives                                       |
-|---------------------------|-----------------------------------------------------|
-| `references/stilo.texlz`  | The functions that Stilo's lines use: the [data table](cell-types.md#data-table-cells) and the [chart](cell-types.md#chart-cells). `stilo init` puts it there. |
-
-A reference has its own `package.texl`, so inside it `~` is its own folder,
+A reference has its own `stilo.toml`, so inside it `~` is its own folder,
 not yours.
 
 ## Packed packages
 
 A **packed package** is a whole package in one file, named `*.texlz`, to share
-as you share a Word file. [`stilo pack`](../cli/pack.md) makes one from a
-package folder:
+as you share a Word file. [`stilo pack`](../cli/pack.md) (or
+[`stilo build`](../cli/build.md)) makes one from a package folder:
 
 ```sh
-stilo pack steel -o beam/references/steel-revA.texlz
+stilo pack steel
 ```
 
-Stilo opens a packed package as a folder that cannot be changed. In the
-navigation pane it has its own icon and a lock; unfold it to see its
-documents, which open read-only, and use them as any other. Imports reach
-into it, also into packed packages inside it.
+In a folder, Stilo shows a packed package as a folder that cannot be
+changed. In the navigation pane it has its own icon and a lock; unfold it
+to see its documents, which open read-only, and use them as any other.
+Imports reach into it, also into packed packages inside it.
 
 The file itself is like any other file: you can upload, rename, move, delete
-and download it. To change a packed package, change the folder it was made
-from, and pack it again, under a new name if it is a new revision.
+and download it. To change it, open the file itself:
+[`stilo serve steel.texlz`](../cli/serve.md#edit-a-packed-package) or
+[`stilo edit steel.texlz`](../cli/edit.md) edit it as Word edits a `.docx`,
+and every save writes the file again. An installed reference, in
+`references/`, stays read-only: its author changes the package, and
+releases it again under a new tag.
 
 The same files always give the same packed file, byte for byte, and
 `stilo pack` prints its *fingerprint* (SHA-256), a code that changes when
 anything inside changes. Two people with the same fingerprint have the same
 package.
 
-Behind the scenes, a `.texlz` file is a ZIP archive with `package.texl` at its
-top.
+Behind the scenes, a `.texlz` file is a ZIP archive with `stilo.toml` at
+its top.
 
 ## Update the Stilo library
 
-A package keeps the copy of the Stilo library that `stilo init` put in it,
-also when you update Stilo: its documents keep working as they were. To give a
-package the library of your current Stilo, delete `references/stilo.texlz`
-and run `stilo init` in the package again: it adds the missing library and
-leaves the rest alone.
+A package keeps the version of the Stilo library that `stilo init` put in
+it, also when you update Stilo: its documents keep working as they were. To
+give a package the library of your current Stilo, change the tag of the
+reference `stilo` to your Stilo's version:
 
 ```sh
-rm beam/references/stilo.texlz
-stilo init beam
+cd beam
+stilo refs add onlabs/stilo@0.13.0
 ```
+
+```text
+Stilo: installed references/stilo@0.13.0.texlz (onlabs/stilo@0.13.0)
+Stilo: changed stilo from onlabs/stilo@0.12.1 to onlabs/stilo@0.13.0
+Stilo: deleted references/stilo@0.12.1.texlz
+```
+
+`uv tool list` shows your Stilo's version, as `stilo-cli v0.13.0`.
 
 ### Packages made with older versions
 
-Up to Stilo 0.5, a package was called a *project*, marked by `project.texl`,
-and its references were in `lib/`. Stilo 0.6 no longer reads those names.
-Rename them once:
+Up to Stilo 0.12, a package was marked by a document, `package.texl`, and
+the Stilo library was `references/stilo.texlz`. Stilo 0.13 no longer reads
+them. Move a package over once:
 
-1. Rename `project.texl` to `package.texl`, and `project_name` inside it to
-   `package_name`.
-2. Rename `lib/` to `references/`, and in every document replace `~/lib/`
-   with `~/references/` in the imports.
+1. Run `stilo init` in the package. It writes `stilo.toml` and
+   `index.texl`, and installs the Stilo library.
+2. In every document, replace `~/references/stilo.texlz/` with `stilo/` in
+   the imports. (The editor hides the import line: use
+   **Show or hide the hidden cells**, or edit the file in a text editor.)
+3. Delete `references/stilo.texlz`. Delete `package.texl` too, unless
+   documents import values from it: it is now an ordinary document.
+4. Add the packages that you copied into `references/` with
+   `stilo refs add`, or keep importing them by their path.
 
-Up to Stilo 0.6, the Stilo library was a folder, `references/stilo/`. It
-still works. To use the library of your current Stilo, run `stilo init` in
-the package, which adds `references/stilo.texlz`; then replace
-`~/references/stilo/` with `~/references/stilo.texlz/` in the imports, and
-delete the old folder.
+Packed packages made before Stilo 0.13 hold a `package.texl` and no longer
+open: pack them again. A copy of the tutorial made by an older Stilo needs
+`stilo tutor --reset`.
+
+Up to Stilo 0.5, a package was called a *project*, marked by
+`project.texl`, and its references were in `lib/`: rename `lib/` to
+`references/`, replace `~/lib/` with `~/references/` in the imports, and
+follow the steps above.
 
 ## Good to know
 
 - The editor hides folders named `~`, and does not let you create one: in an
   address, `~` always stands for the package folder.
-- Only Stilo, in the editor and in `stilo render`, knows this meaning of `~`
-  and of packed packages. Other Texl programs read `~` as an ordinary folder
-  name.
+- Only Stilo, in the editor and in `stilo render`, knows this meaning of `~`,
+  references by name and packed packages. Other Texl programs read `~` as
+  an ordinary folder name.
