@@ -1,78 +1,68 @@
 # stilo build
 
 ```text
-stilo build [path] [--format FORMAT] [-o OUTPUT] [--strict] [--with-references]
+stilo build [path] [-o FILE] [--with-references]
 ```
 
-Turns a document, a folder or a package into something to hand out: web
-pages, PDF files or a packed package.
+Packs a [package](../editor/packages.md) folder into one file, a
+[packed package](../editor/packages.md#packed-packages) named `*.texlz`, to
+share as one file.
 
 ```sh
-stilo build beam-check.texl --format html
+stilo build steel
 ```
 
 ```text
-Stilo: built /home/ada/beam/beam-check.html
+Stilo: packed 3 files into /home/ada/steel.texlz
+sha256 f4ba7858eaf85c4bcc5c922dbfddee5dbaab312200c0530e54dd8f1cb7c5376c
 ```
 
-`beam-check.html` is one web page that opens in any browser, with no
-Stilo: the document as the editor shows it, with its tables, equations,
-charts and links, but without line numbers, hidden lines or comments.
+The second line is the file's *fingerprint* (SHA-256): the same files always
+give the same packed file and the same fingerprint, and any change inside
+gives another one. Compare fingerprints to know whether two people have the
+same package.
 
-## Formats
-
-| Format    | Given a document         | Given a folder                      |
-|-----------|--------------------------|-------------------------------------|
-| `html`    | One web page, `<document>.html`, next to the document | A web site, `<folder>-html/`: a page for each document, links between documents kept, other files (images, drawings) copied |
-| `pdf`     | One PDF, `<document>.pdf`, on A4 with numbered pages | A PDF for each document, in `<folder>-pdf/` |
-| `texlz`   | —                        | A [packed package](../editor/packages.md#packed-packages), as [`stilo pack`](pack.md) makes |
-
-`--format` (or `-f`) chooses the format. Without it, `stilo build` packs
-the package into a `.texlz` file. Without a path, it builds the package you
-are in, from any of its folders.
-
-```sh
-cd beam
-stilo build -f html
-```
-
-```text
-Stilo: built 3 pages into /home/ada/beam-html
-```
-
-Open `beam-html/index.html` in a browser, or put the folder on any web
-server. [`stilo publish`](release.md#publish-a-web-site) does both steps
-in one.
-
-PDF files need an extra part of Stilo. Without it, `stilo build` says how
-to get it:
-
-```text
-stilo: stilo build --format pdf needs WeasyPrint: pip install 'stilo-cli[pdf]' (No module named 'weasyprint')
-```
-
-With uv, run `uv tool install "stilo-cli[pdf]"`.
+To give a package to others for use in their own packages, make a release of
+it, with [`stilo release`](release.md): it packs the package too.
 
 ## Arguments and options
 
-| Argument            | Meaning                                              |
-|---------------------|------------------------------------------------------|
-| `path`              | The document, folder or package to build. Default: the package you are in. |
-| `-f`, `--format FORMAT` | `html`, `pdf` or `texlz`. Default: `texlz`.      |
-| `-o`, `--output OUTPUT` | Where to write. Default: next to the path, named after it. |
-| `--strict`          | `html` and `pdf` only: fails, with exit status 1, if a document returns an undefined value. |
-| `--with-references` | `texlz` only: puts the package's references in too.  |
+| Argument          | Default            | Meaning                                         |
+|-------------------|--------------------|-------------------------------------------------|
+| `path`            | the package you are in | The package to pack. It must have a `stilo.toml`. Without it, `stilo build` packs the package around the current folder, from any of its folders. |
+| `-o`, `--output FILE` | the package folder's name with `.texlz`, next to the folder | The file to write. An existing file is replaced. |
+| `--with-references` |                  | Put the package's references in too. |
 
-An option that the format does not have is an error, and nothing is built:
+## What goes in
+
+Every file of the folder goes in, documents and other files, in their
+folders. Left out are:
+
+- the installed references, in `references/`, and the references that they
+  use themselves. Whoever uses the package installs them with
+  [`stilo refs install`](refs.md). Add `--with-references` to put them in,
+  so that the file works on its own;
+- hidden files and folders (their names start with a dot, as `.git` and
+  the `.trash` of deleted files), and links;
+- the files that git is told to ignore (in `.gitignore` files).
+
+Only the git rules that apply to the package itself count. If the package
+folder is in a folder that git ignores as a whole (a `build/` folder, say),
+it is still packed in full, minus what the `.gitignore` files inside the
+package leave out. Outside a git repository, a `.gitignore` in the package
+counts too.
+
+If those rules would leave out `stilo.toml`, `stilo build` refuses, since
+the packed file could not be opened. A folder without `stilo.toml` is not
+packed, and `stilo build` exits with status 1.
+
+## Web pages and PDF files
+
+Stilo 0.13 could also build web pages and PDF files, with `--format`, and put
+a web site online, with `stilo publish`. Both are gone, for now, since
+Stilo 0.14. So is `stilo pack`, which did the same as `stilo build`. The old
+commands say so:
 
 ```text
-stilo: --strict is not an option of the format texlz (only of html, pdf)
+stilo: --format is gone: stilo build makes a .texlz, with no option; Stilo builds no html for now
 ```
-
-## Errors
-
-As with [`stilo render`](render.md#errors), a formula that cannot be
-computed shows as `[[Undefined]]`, marked as in the editor, and the rest
-builds. Standard error says how many there are; `--strict` makes them fail
-the build. A document that cannot be read is reported, and the others are
-built.

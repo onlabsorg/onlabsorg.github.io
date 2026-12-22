@@ -10,12 +10,11 @@
 | [`stilo tutor`](tutor.md)     | Opens the tutorial, which teaches Stilo by doing |
 | [`stilo init`](init.md)       | Makes a folder a package, with the Stilo library |
 | [`stilo refs`](refs.md)       | Lists, adds, removes and installs the references of a package |
-| [`stilo build`](build.md)     | Builds web pages, PDF files or a packed package |
-| [`stilo pack`](pack.md)       | Packs a package into one file: `stilo build --format texlz` |
+| [`stilo build`](build.md)     | Packs a package into one file                  |
 | [`stilo changes`](changes.md) | Keeps versions with git: commit, sync, history |
 | [`stilo clone`](changes.md#get-a-package), [`stilo remote`](changes.md#get-a-package) | Gets a package from a git host; sets where it syncs |
 | [`stilo release`](release.md#release-a-package) | Sends a package to a packages forge, as a release |
-| [`stilo publish`](release.md#publish-a-web-site) | Puts the web site of a folder online |
+| [`stilo forge`](release.md#choose-the-forge) | Shows or sets the packages forge of a package |
 | [`stilo login`](release.md#log-in) | Keeps your credentials for a packages forge |
 
 ```sh

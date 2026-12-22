@@ -252,7 +252,7 @@ document, the editor adds a line at the top that imports the library, and
 [hides](lines.md#hide-lines) it. Leave that line where it is.
 
 The library is found in the [references](packages.md#references) of the
-package the document belongs to, under the name `stilo`. In a folder
+package the document belongs to, as `onlabs/stilo`. In a folder
 that is not a package, data tables and charts show `[[Undefined]]` until you
 make it one with [`stilo init`](../cli/init.md). A package made with an older
 Stilo may have an older library: see

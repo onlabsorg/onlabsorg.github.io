@@ -99,8 +99,10 @@ Stilo: editing /home/ada/steel.texlz at http://127.0.0.1:8010/ (press Ctrl+C her
 
 Every save writes the file again. The references that it lists but does
 not hold are found next to it (in a `references/` folder at or above it),
-in Stilo itself (the Stilo library) or on their release, and stay out of
-the file; `stilo serve` names those it cannot find.
+in Stilo itself (the Stilo library), at their web address, or on a
+[packages forge](release.md#choose-the-forge): the web forge that the file
+names, else the one in `STILO_FORGE`. They stay out of the file;
+`stilo serve` names those it cannot find.
 
 A packed package installed as a reference, in a package's `references/`
 folder, opens read-only: a reference is changed by its author, and
@@ -108,7 +110,7 @@ released again. So does a file that cannot be written. If another program
 changes the file meanwhile, the next save is refused.
 
 An edited packed package is a new file: its
-[fingerprint](pack.md) changes, and it no longer matches its release.
+[fingerprint](build.md) changes, and it no longer matches its release.
 
 ## Serving to other computers
 

@@ -17,8 +17,8 @@ It creates the folder if it does not exist, and then:
   references;
 - writes `index.texl`, the package's main document, with the package's
   name as its title;
-- puts the Stilo library into `references/`, as `stilo@0.13.0.texlz` (the
-  version of your Stilo), for the
+- puts the Stilo library into `references/`, as
+  `onlabs/stilo@0.14.0.texlz` (the version of your Stilo), for the
   [data tables](../editor/cell-types.md#data-table-cells) and
   [charts](../editor/cell-types.md#chart-cells) of the package's documents.
 
@@ -47,19 +47,20 @@ opens in the editor's text editor:
 
 [package]
 name = "beam"
-stilo_version = "0.13.0"
+stilo_version = "0.14.0"
 
 # The packages this one uses, installed in references/ by `stilo refs`. A
-# document imports one by its name, as in "stilo/index.texl".
+# document imports one by its owner and name, as in "onlabs/stilo/index.texl".
 [references]
-stilo = "onlabs/stilo@0.13.0"
+"onlabs/stilo" = "0.14.0"
 ```
 
 `stilo_version` is the version of Stilo that made the package.
-`[references]` lists the packages it uses, each under the name that
-documents import it by: here, the Stilo library, as `stilo`.
-[`stilo refs`](refs.md) adds and removes them, and keeps the comments you
-write in the file.
+`[references]` lists the packages it uses, each by its owner and name, with the
+tag of its release: here, the Stilo library. [`stilo refs`](refs.md) adds and
+removes them, and keeps the comments you write in the file.
+[`stilo forge set`](release.md#choose-the-forge) adds a line `forge`, which
+says where the package's releases are kept.
 
 `stilo.toml` is not a document. Notes about the package go in its
 `index.texl`.

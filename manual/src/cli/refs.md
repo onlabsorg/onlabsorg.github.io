@@ -1,7 +1,7 @@
 # stilo refs
 
 ```text
-stilo refs [--package DIR] [--forge URL] [list | add | remove | install]
+stilo refs [--package DIR] [--forge FORGE] [list | add | remove | install]
 ```
 
 Lists, adds, removes and installs the
@@ -15,63 +15,92 @@ stilo refs
 ```
 
 ```text
-stilo  onlabs/stilo@0.13.0  references/stilo@0.13.0.texlz
-steel  kci/steel@revA  references/steel@revA.texlz
-bars  kci/bars@rev1  references/bars@rev1.texlz  (not installed: stilo refs install)
+onlabs/stilo  onlabs/stilo@0.14.0  references/onlabs/stilo@0.14.0.texlz
+kci/steel  kci/steel@revB  references/kci/steel@revB.texlz  (not installed: stilo refs install)
 ```
 
-Each line gives the name that documents import the reference by, where it
-comes from, and its installed file.
+Each line gives the owner and name that documents import the reference by,
+its release, and its installed file.
 
 ## Commands
 
 | Command                          | What it does                                  |
 |----------------------------------|-----------------------------------------------|
 | `stilo refs`, `stilo refs list`  | Lists the references, and says which are not installed. |
-| `stilo refs add <reference>`     | Adds a reference and installs it, with the references it uses itself. Adding one that is listed already, with another tag, changes to that tag. `--as NAME` imports it under another name. |
-| `stilo refs remove <name>`       | Removes a reference from the list, and deletes its files that nothing else uses. |
+| `stilo refs add <owner>/<name>@<tag>` | Adds a release and installs it, with the references it uses itself. It takes the place of another release of the same package. |
+| `stilo refs add <owner>/<name>`  | The same, with the latest release.            |
+| `stilo refs add <address>`       | The same, with a release given by its web address. |
+| `stilo refs remove <owner>/<name>` | Removes a reference from the list, and deletes its files that nothing else uses. |
 | `stilo refs install`             | Installs the listed references that are missing, as after a copy of the package without them. |
+
+If something cannot be fetched, nothing changes.
 
 ## Where a reference comes from
 
-A reference is a [packed package](../editor/packages.md#packed-packages)
-released by its author under a **tag**, as `revA`, which never changes.
-You add it in one of two ways:
+A reference is a [release](release.md) of a package, which never changes. It
+comes from the **packages forge** of your package, a folder or a web server
+that keeps releases. Set it once with
+[`stilo forge set`](release.md#choose-the-forge):
 
-- From a **packages forge**, a server that keeps released packages, by
-  `<owner>/<name>@<tag>`:
+```sh
+stilo forge set ../releases
+stilo refs add kci/steel@revA
+```
 
-    ```sh
-    stilo refs add kci/steel@revA --forge https://forge.example.com
-    ```
+```text
+Stilo: installed references/kci/steel@revA.texlz
+Stilo: added kci/steel@revA: import it as kci/steel/…
+```
 
-    Instead of `--forge` every time, set the environment variable
-    `STILO_FORGE` to the forge's address. For a private package, keep your
-    credentials first with [`stilo login`](release.md#log-in).
-
-- By the web address of the release, a file named `<name>@<tag>.texlz`:
-
-    ```sh
-    stilo refs add https://example.com/releases/steel@revA.texlz
-    ```
-
-    ```text
-    Stilo: installed references/steel@revA.texlz (https://example.com/releases/steel@revA.texlz)
-    Stilo: added steel (https://example.com/releases/steel@revA.texlz): import it as steel/…
-    ```
-
-The Stilo library of your own Stilo, `onlabs/stilo@0.13.0`, needs neither:
-it comes with Stilo.
-
-Then import the reference by its name, in any document of the package:
+Then import it by its owner and name, in any document of the package:
 
 ```texl
-<% texl.import "steel" ~> (lib -> bind "steel" lib.data) %>
+<% texl.import "kci/steel" ~> (lib -> bind "steel" lib.data) %>
 ```
+
+`--forge` fetches from another forge, this time only: Stilo does not
+remember it, and a later `stilo refs install` looks on the package's own
+forge. If a forge asks who you are, use [`stilo login`](release.md#log-in)
+first.
+
+A release can also come from any web server, by the address of its file,
+named `<name>@<tag>.texlz`. Its owner is then the server's name:
+
+```sh
+stilo refs add https://example.com/releases/steel@revA.texlz
+```
+
+```text
+Stilo: installed references/example.com/steel@revA.texlz
+Stilo: added https://example.com/releases/steel@revA.texlz: import it as example.com/steel/…
+```
+
+The Stilo library, `onlabs/stilo`, needs neither: it comes with Stilo.
+
+## Move to a newer release
+
+Without a tag, `stilo refs add` takes the latest release:
+
+```sh
+stilo refs add kci/steel
+```
+
+```text
+Stilo: installed references/kci/steel@revB.texlz
+Stilo: changed kci/steel from revA to revB
+Stilo: deleted references/kci/steel@revA.texlz
+```
+
+The documents follow, with no change to their imports, which do not name the
+tag. `stilo.toml` lists the exact tag, `revB`, so a release that comes later
+changes nothing until you add it. To go back, add the old tag again.
 
 ## Options
 
 | Option            | Default            | Meaning                                         |
 |-------------------|--------------------|-------------------------------------------------|
 | `--package DIR`   | the current folder | A folder in the package.                        |
-| `--forge URL`     | `$STILO_FORGE`     | The packages forge to fetch from.               |
+| `--forge FORGE`   | the package's forge, else `$STILO_FORGE` | The packages forge to fetch from, a web address or a folder. |
+
+Write the options before the command: `stilo refs --forge ../releases add
+kci/steel`.

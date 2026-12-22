@@ -84,12 +84,14 @@ A line above them in the document, hidden, imports the library:
 
 ```texl
 <!--{ imp1 : formula | hidden }-->
-<% texl.import "stilo/index.texl" ~> (lib -> bind "stilo" lib.data.stilo) %>
+<% texl.import "onlabs/stilo/index.texl" ~> (lib -> bind "stilo" lib.data.stilo) %>
 ```
 
-`stilo` is the name of the library among the
+`onlabs/stilo` is the owner and name of the library among the
 [references](editor/packages.md#references) of the package. Other Texl
-programs do not know references by name: `stilo render` does.
+programs do not know references by name: `stilo render` does. Documents
+written with Stilo 0.13 import it as `stilo/index.texl`; see
+[Packages made with older versions](editor/packages.md#packages-made-with-older-versions).
 
 ## Formulas and names
 

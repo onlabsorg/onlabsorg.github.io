@@ -71,7 +71,8 @@ document opens it. **Ctrl+B** does both.
   Its documents open read-only.
 - Right-click a document, a folder or the empty area of the tree for a menu of
   commands, or use the `⋯` button of a row or of the pane's header. The header
-  also has buttons for New document and New folder.
+  also has buttons for New document and New folder, greyed out where nothing
+  can be added.
 - In a folder kept in git, letters mark the files changed since the last
   commit: see [Versions](versions.md#marks-in-the-navigation-pane).
 

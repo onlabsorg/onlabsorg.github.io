@@ -25,9 +25,8 @@
     - [stilo init](cli/init.md)
     - [stilo refs](cli/refs.md)
     - [stilo build](cli/build.md)
-    - [stilo pack](cli/pack.md)
     - [stilo changes](cli/changes.md)
-    - [stilo release and publish](cli/release.md)
+    - [stilo release, forge and login](cli/release.md)
 - [The document format](file-format.md)
 
 # Writing documents with Texl

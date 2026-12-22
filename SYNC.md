@@ -7,4 +7,4 @@ after these, updates the manual, and then updates this table.
 | Repository | Commit    | Date       | Note                                     |
 |------------|-----------|------------|------------------------------------------|
 | texl       | `c530b5e` | 2026-11-13 | Texl 0.10.0: whole-tag syntax errors, "recursion too deep", stricter `numb.from`, `math.max`/`min`, `time.from_string` |
-| stilo      | `2404216` | 2026-12-21 | Stilo 0.12.1–0.13.0: `stilo.toml`, references by name and `stilo refs`, `stilo build` (html, pdf, texlz), `stilo changes`/`clone`/`remote` and the History and Conflicts panels, editing `.texlz` files, `stilo edit`, `stilo release`/`publish`/`login`, menu bar, tabs, text files, package icon, phone layout |
+| stilo      | `fa07608` | 2026-12-22 | Stilo 0.14.0: references by owner and name, the latest release with `stilo refs add <owner>/<name>`, a folder as packages forge and `stilo forge`; web pages, PDF, `stilo publish` and `stilo pack` removed |

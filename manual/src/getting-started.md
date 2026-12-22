@@ -22,21 +22,18 @@ stilo --help
 
 ```text
 usage: stilo [-h]
-             {build,changes,clone,edit,init,login,pack,publish,refs,release,remote,render,serve,tutor}
-             ...
+             {build,changes,clone,edit,forge,init,login,refs,release,remote,render,serve,tutor} ...
 
 Edit and render a folder of linked Texl documents.
 ```
 
 To update Stilo later, run `uv tool upgrade stilo-cli`.
 
-Two parts of Stilo are optional, as they install more software: the
-window of its own ([`stilo edit`](cli/edit.md)) and PDF files
-([`stilo build --format pdf`](cli/build.md)). To have both, install Stilo
-with them:
+One part of Stilo is optional, as it installs more software: the window of
+its own ([`stilo edit`](cli/edit.md)). To have it, install Stilo with it:
 
 ```sh
-uv tool install "stilo-cli[app,pdf]"
+uv tool install "stilo-cli[app]"
 ```
 
 ## Take the tutorial
@@ -113,7 +110,8 @@ too.
 - Learn the editor: [The web editor](editor/index.md).
 - Serve your own folder: [stilo serve](cli/serve.md), or open it in a
   window of its own: [stilo edit](cli/edit.md).
-- Hand your work out as web pages or PDF files:
-  [stilo build](cli/build.md).
+- Give your work to others: pack a package into one file with
+  [stilo build](cli/build.md), or release it with
+  [stilo release](cli/release.md).
 - Learn to write formulas: [Writing documents with Texl](templates/index.md)
   and [The Swan language](swan/index.md).

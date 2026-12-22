@@ -1,80 +1,120 @@
-# stilo release and publish
+# stilo release, forge and login
 
 ```text
-stilo release <owner>/<name>@<tag> [--package DIR] [--forge URL] [--no-tag]
-stilo publish [folder] (--site OWNER/NAME | --branch BRANCH) [--forge URL] [--strict]
+stilo release <owner>/<name>@<tag> [--package DIR] [--forge FORGE] [--no-tag]
+stilo forge [--package DIR] [show | set ADDRESS]
 stilo login [forge] [--user NAME] [--forget]
 ```
 
-These commands hand your work to others: a **release** of a package, for
-other packages to use as a reference, and a **web site** of its documents,
-for people to read.
+A **release** is a package as it was on one day, under a name that says which
+one, as a drawing has a revision. It never changes, so others can use it as a
+[reference](../editor/packages.md#references) and know what they have.
 
-Releases and sites on a forge need a **packages forge**: a server that
-keeps released packages and their sites. Give its address with `--forge`,
-or once in the environment variable `STILO_FORGE`. OnLabs.org's own forge
-is coming soon. Publishing a site on a branch of a git repository works
-without a forge.
+Releases are kept on a **packages forge**, which is one of two things:
 
-## Log in
+- a **folder**, on your computer or shared with your colleagues. It needs no
+  server, no account and no network;
+- a **web server** made for it, which also knows who may release and read
+  what. OnLabs.org's own is coming soon.
+
+## Choose the forge
+
+`stilo forge set` writes the forge of a package in its `stilo.toml`. Do it
+once; `stilo release` and [`stilo refs`](refs.md) then use it. For a folder,
+make the folder first, outside the package:
 
 ```sh
-stilo login https://forge.example.com
+mkdir releases
+cd steel
+stilo forge set ../releases
 ```
 
-Asks for your user name and a token (a password made for programs), checks
-them with the forge, and has git keep them, as it keeps those of a git
-host. [`stilo refs`](refs.md), `stilo release` and `stilo publish` then use
-them. `--forget` forgets them.
+```text
+Stilo: the forge of /home/ada/steel is ../releases (in stilo.toml)
+Stilo: note: a folder on this computer: it works only for who has it at the same place
+Stilo: note: it is written in stilo.toml, which goes into every release: who gets one can read it
+```
 
-Stilo never writes your credentials itself: git's credential helper keeps
-them. If git has none set, `stilo login` refuses and says how to set one.
+A web forge is set by its address:
+
+```sh
+stilo forge set https://forge.example.com
+```
+
+`stilo forge` shows the forge in use, and where it is set:
+
+```text
+/home/ada/releases (from stilo.toml)
+```
+
+The option `--forge` uses another forge for one command. Where neither says
+which forge to use, Stilo takes the one in the environment variable
+`STILO_FORGE`. There is no default: with none of the three, the command stops
+and says how to set one.
 
 ## Release a package
 
 ```sh
-cd steel
 stilo release kci/steel@revA
 ```
 
-Packs the package, without its references (as [`stilo pack`](pack.md)),
-and sends it to the forge as the release `revA` of `kci/steel`. A release
-never changes: sending the same tag again is refused. For a new revision,
-use a new tag, as `revB`.
+```text
+Stilo: released kci/steel@revA (1167 bytes)
+sha256 2827454b68a9a049860e4c73adab98e5c9bf494bf7dd6dac1aababd79098eede
+at /home/ada/releases/packages/kci/steel/releases/revA
+```
+
+`kci` is the **owner**, you or your company; `steel` is the **name** of the
+package; `revA` is the **tag**, which says which release it is. Stilo packs
+the package, without its references (as [`stilo build`](build.md)), and sends
+it to the forge.
+
+A release never changes: sending the same tag again is refused. For a new
+revision, use a new tag, as `revB`.
+
+```text
+stilo: kci/steel@revA: this release exists already: a release never changes, give a new tag
+```
 
 Others then add it to their packages with
-`stilo refs add kci/steel@revA`.
+[`stilo refs add kci/steel@revA`](refs.md).
 
 If the package is kept in git ([`stilo changes`](changes.md)), it must have
 no uncommitted changes. The commit is tagged `steel@revA`, and the tag sent
 to the remote, so you can always find what went into the release.
 `--no-tag` leaves git out.
 
-## Publish a web site
+## Share a folder of releases
 
-`stilo publish` builds the web site of a folder, as
-[`stilo build --format html`](build.md) does, and puts it online:
+A colleague who can open the folder uses your releases as you do: they set it
+as the forge of their package. Keep in mind:
 
-- `--site OWNER/NAME` publishes it on the forge, as the site `NAME` of
-  `OWNER`:
+- Stilo never writes over a release, but a folder cannot stop other programs
+  or people from changing a file in it, and Stilo does not notice.
+- In a folder that a program copies between computers (Google Drive,
+  OneDrive, Dropbox), two people can release the same tag before their copies
+  meet. Agree on who gives the tags.
+- The folder must be there: Stilo does not create it, so a drive that is not
+  connected is an error.
 
-    ```sh
-    stilo publish beam --site ada/beam
-    ```
+A web server that offers the folder's files makes it a forge that others can
+read from, by its web address.
 
-- `--branch BRANCH` sends it, as one commit, to a branch of the folder's
-  git remote, for example for GitHub Pages:
+## Log in
 
-    ```sh
-    stilo publish --branch gh-pages
-    ```
+A web forge may ask who you are. Log in once:
 
-    ```text
-    Stilo: published 3 pages to the branch gh-pages (c288f6e7)
-    ```
+```sh
+stilo login https://forge.example.com
+```
 
-    Your files and your current branch are not touched.
+`stilo login` asks for your user name and a token (a password made for
+programs), checks them with the forge, and has git keep them, as it keeps
+those of a git host. `stilo refs` and `stilo release` then use them, for that
+forge only. `--forget` forgets them. Without an address, it logs in to the
+forge of the package you are in.
 
-A document that cannot be read stops the publishing; with `--strict`, so
-does a document that returns an undefined value. Nothing is published
-then.
+Stilo never writes your credentials itself: git's credential helper keeps
+them. If git has none set, `stilo login` refuses and says how to set one.
+
+A folder needs no login.

@@ -6,9 +6,9 @@ other document changes, yours follows.
 
 The sample documents show how. The beam package,
 `examples/packages/beam`, has a steel [reference](packages.md#references),
-`steel`: revision A of a package of steel data, installed in its
-`references/` folder as `steel@revA.texlz`. Its main document
-gives the steel grade and the IPE sections (shortened here):
+`onlabs/steel`: revision A of a package of steel data, installed in its
+`references/` folder as `onlabs/steel@revA.texlz`. Its main
+document gives the steel grade and the IPE sections (shortened here):
 
 ```texl
 # Steel, revision A
@@ -23,7 +23,7 @@ The basis of design of the beam, `basis-of-design.texl`, imports it, under
 the name `steel`, and uses its values below:
 
 ```texl
-<% texl.import("steel") ~> (lib -> bind "steel" lib.data) %>
+<% texl.import("onlabs/steel") ~> (lib -> bind "steel" lib.data) %>
 ```
 
 ```texl
@@ -52,8 +52,8 @@ report follows.
   `basis-of-design.texl` is in the same folder, `../library/steel.texl`
   goes one folder up, then into `library/`.
 - A [reference](packages.md#references) of the package is imported by its
-  name, `steel`, from any folder of the package. The name gives the
-  reference's main document, `index.texl`.
+  owner and name, `onlabs/steel`, from any folder of the package. That gives
+  the reference's main document, `index.texl`.
 - In a [package](packages.md), `~` stands for the package folder:
   `~/library/steel.texl` reads the same document from any folder of the
   package. A folder or a [packed package](packages.md#packed-packages)
@@ -81,9 +81,9 @@ save, and open the design report again: the moments and the checks use
 the new value.
 
 A reference cannot change: its documents open read-only. A new revision of
-it comes with a new tag, as `revB`: `stilo refs add kci/steel@revB`
-installs it, and the documents that import `steel` use it, with no change
-to their imports.
+it comes with a new tag, as `revB`: `stilo refs add onlabs/steel@revB`
+installs it, and the documents that import `onlabs/steel` use it, with no
+change to their imports. See [stilo refs](../cli/refs.md).
 
 An address can also be a full web address, `https://...`, of a document on
 another server that allows it.

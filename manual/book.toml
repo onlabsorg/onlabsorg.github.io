@@ -20,3 +20,9 @@ additional-js = ["../assets/highlight.js", "../assets/book.js"]
 
 [output.html.search]
 limit-results = 20
+
+# Pages that moved. The tutorial of released versions of Stilo links to
+# editor/projects.html.
+[output.html.redirect]
+"/cli/pack.html" = "build.html"
+"/editor/projects.html" = "packages.html"
